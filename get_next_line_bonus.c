@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bsarkoez <bsarkoez@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mesh <mesh@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 16:27:06 by bsarkoez          #+#    #+#             */
-/*   Updated: 2026/11/30 16:05:20 by bsarkoez         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:04:31 by mesh             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,13 +84,14 @@ char	*get_next_line(int fd)
 {
 	static char	*storage[1024];
 	char *buf;
-
-	buf = malloc(sizeof (char) BUFFER_SIZE + 1);
-	if (!buf)
-		return (NULL);
+	
 	if (fd < 0 || fd >= 1024 || BUFFER_SIZE <= 0)
 		return (NULL);
+	buf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!buf)
+		return (NULL);
 	storage[fd] = read_storage(storage[fd], fd);
+	free(buf);
 	if (!storage[fd])
 		return (NULL);
 	if (find_newline(storage[fd]) >= 0)
