@@ -6,7 +6,7 @@
 /*   By: mesh <mesh@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 16:27:06 by bsarkoez          #+#    #+#             */
-/*   Updated: 2026/12/01 17:59:56 by mesh             ###   ########.fr       */
+/*   Updated: 2026/12/02 14:48:41 by mesh             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,8 @@ char	*get_end_file(char **storage)
 	return (line);
 }
 
-static char	*read_storage(char *storage, int fd)
+static char	*read_storage(char *storage, int fd, char *buffer)
 {
-	char	buffer [BUFFER_SIZE + 1];
 	int		f;
 
 	if (!storage)
@@ -90,7 +89,7 @@ char	*get_next_line(int fd)
 	buf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buf)
 		return (NULL);
-	storage = read_storage(storage, fd);
+	storage = read_storage(storage, fd, buf);
 	free(buf);
 	if (!storage)
 		return (NULL);
